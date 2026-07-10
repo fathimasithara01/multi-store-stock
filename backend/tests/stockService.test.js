@@ -68,12 +68,14 @@ describe('transferStock', () => {
     const { product, storeA, storeB } = await seedProductAndStores();
     await stockService.adjustStock({ productId: product._id, storeId: storeA._id, delta: 30 });
 
-    await stockService.transferStock({
+    const result = await stockService.transferStock({
       productId: product._id,
       fromStoreId: storeA._id,
       toStoreId: storeB._id,
       quantity: 12,
     });
+    expect(result.source.quantity).toBe(18);
+    expect(result.destination.quantity).toBe(12);
 
     const [from, to] = await Promise.all([
       Stock.findOne({ product: product._id, store: storeA._id }),

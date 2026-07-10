@@ -258,10 +258,14 @@ paths:
                   description: Must be a positive integer
       responses:
         '200':
-          description: Destination stock row after transfer
+          description: Source and destination stock rows after transfer
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Stock' }
+              schema:
+                type: object
+                properties:
+                  source: { $ref: '#/components/schemas/Stock' }
+                  destination: { $ref: '#/components/schemas/Stock' }
         '400': { description: Invalid quantity or same source/destination store }
         '403': { description: Admin role required }
         '404': { description: Product or store not found }

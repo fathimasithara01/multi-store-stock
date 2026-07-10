@@ -81,7 +81,7 @@ async function transferStock({ productId, fromStoreId, toStoreId, quantity }) {
   try {
     let result;
     await session.withTransaction(async () => {
-      await applyDelta({
+      const source = await applyDelta({
         productId,
         storeId: fromStoreId,
         delta: -quantity,
@@ -93,7 +93,7 @@ async function transferStock({ productId, fromStoreId, toStoreId, quantity }) {
         delta: quantity,
         session,
       });
-      result = destination;
+      result = { source, destination };
     });
     return result;
   } finally {
