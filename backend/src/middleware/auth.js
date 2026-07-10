@@ -1,7 +1,8 @@
 const jwt = require('jsonwebtoken');
+const User = require('../models/User');
 const ApiError = require('../utils/ApiError');
 
-function requireAuth(req, res, next) {
+async function requireAuth(req, res, next) {
   const header = req.headers.authorization || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : null;
 
@@ -11,7 +12,16 @@ function requireAuth(req, res, next) {
 
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = { id: payload.sub, role: payload.role, email: payload.email };
+
+    // A token is only valid if its embedded tokenVersion still matches
+    // the user's current one - logging out bumps the stored version,
+    // which immediately invalidates every token issued before that.
+    const user = await User.findById(payload.sub).select('tokenVersion role email');
+    if (!user || user.tokenVersion !== payload.tokenVersion) {
+      return next(new ApiError(401, 'Token has been invalidated, please log in again'));
+    }
+
+    req.user = { id: payload.sub, role: user.role, email: user.email };
     next();
   } catch (err) {
     next(new ApiError(401, 'Invalid or expired token'));

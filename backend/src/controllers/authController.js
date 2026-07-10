@@ -4,7 +4,12 @@ const ApiError = require('../utils/ApiError');
 
 function signToken(user) {
   return jwt.sign(
-    { sub: user._id.toString(), role: user.role, email: user.email },
+    {
+      sub: user._id.toString(),
+      role: user.role,
+      email: user.email,
+      tokenVersion: user.tokenVersion,
+    },
     process.env.JWT_SECRET,
     { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
   );
@@ -62,4 +67,16 @@ async function login(req, res, next) {
   }
 }
 
-module.exports = { register, login };
+// Invalidates every token issued to this user up to now by bumping
+// tokenVersion - requireAuth rejects any token whose embedded version
+// no longer matches what's stored on the user.
+async function logout(req, res, next) {
+  try {
+    await User.findByIdAndUpdate(req.user.id, { $inc: { tokenVersion: 1 } });
+    res.json({ message: 'Logged out' });
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { register, login, logout };

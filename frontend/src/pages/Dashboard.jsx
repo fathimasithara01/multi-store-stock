@@ -59,7 +59,14 @@ export default function Dashboard() {
           <span>
             {auth.user.email} ({auth.user.role})
           </span>
-          <button onClick={logout}>Log out</button>
+          <button
+            onClick={() => {
+              api.logout(auth.token).catch(() => {});
+              logout();
+            }}
+          >
+            Log out
+          </button>
         </div>
       </header>
 

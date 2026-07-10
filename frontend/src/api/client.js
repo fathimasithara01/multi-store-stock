@@ -25,6 +25,7 @@ export const api = {
     request('/auth/register', { method: 'POST', body: { email, password, role } }),
   login: (email, password) =>
     request('/auth/login', { method: 'POST', body: { email, password } }),
+  logout: (token) => request('/auth/logout', { method: 'POST', token }),
 
   listProducts: (token) => request('/products', { token }),
   createProduct: (token, name, sku) =>
