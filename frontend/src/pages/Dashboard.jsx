@@ -27,16 +27,16 @@ export default function Dashboard() {
     const [p, s, st] = await Promise.all([
       api.listProducts(auth.token),
       api.listStores(auth.token),
-      api.listStock(auth.token, threshold !== '' ? { threshold } : {}),
+      api.listStock(auth.token, threshold !== "" ? { threshold } : {}),
     ]);
-    setProducts(p);
-    setStores(s);
+
+    setProducts(p.data); 
+    setStores(s);      
     setStock(st);
   }
 
   useEffect(() => {
     refreshAll().catch((err) => setError(err.message));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [threshold]);
 
   async function runAction(fn) {
@@ -49,6 +49,10 @@ export default function Dashboard() {
     } catch (err) {
       setError(err.message);
     }
+
+    console.log("products:", products);
+    console.log("stores:", stores);
+    console.log("stock:", stock);
   }
 
   return (
@@ -61,7 +65,7 @@ export default function Dashboard() {
           </span>
           <button
             onClick={() => {
-              api.logout(auth.token).catch(() => {});
+              api.logout(auth.token).catch(() => { });
               logout();
             }}
           >

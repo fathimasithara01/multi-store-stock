@@ -14,12 +14,6 @@ async function assertProductAndStoreExist(productId, storeId) {
   return { product, store };
 }
 
-// Moves `delta` into a store's stock row for a product. delta can be
-// positive (restock) or negative (correction / consumption). The guard
-// against negative stock lives in the query filter itself, not in a
-// separate read - this is what makes it safe under concurrent calls:
-// two requests racing on the same document will serialize at the DB
-// level and only one will match the filter once stock is insufficient.
 async function applyDelta({ productId, storeId, delta, session }) {
   if (delta >= 0) {
     const updated = await Stock.findOneAndUpdate(
@@ -55,11 +49,6 @@ async function adjustStock({ productId, storeId, delta }) {
   return stock;
 }
 
-// Transfer is done inside a Mongo session/transaction so the decrement
-// on the source and the increment on the destination commit together
-// or not at all - if the decrement fails the never-negative check, we
-// never touch the destination; if anything after that throws, the
-// whole transaction is aborted and both documents roll back.
 async function transferStock({ productId, fromStoreId, toStoreId, quantity }) {
   if (!Number.isInteger(quantity) || quantity <= 0) {
     throw new ApiError(400, 'quantity must be a positive integer');

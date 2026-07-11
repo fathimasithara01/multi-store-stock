@@ -4,9 +4,7 @@ function notFound(req, res, next) {
   next(new ApiError(404, `Route not found: ${req.method} ${req.originalUrl}`));
 }
 
-// Turns Mongoose validation/duplicate-key errors into the same shape as
-// our own ApiErrors so the client always sees { error: { message, details } }
-function errorHandler(err, req, res, next) { // eslint-disable-line no-unused-vars
+function errorHandler(err, req, res, next) { 
   let statusCode = err.statusCode || 500;
   let message = err.message || 'Internal server error';
   let details = err.details;

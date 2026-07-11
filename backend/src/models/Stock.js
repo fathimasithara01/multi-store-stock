@@ -1,9 +1,5 @@
 const mongoose = require('mongoose');
 
-// One document per (product, store) pair. quantity is only ever mutated
-// through atomic, conditional updates (see services/stockService.js) so
-// that "never negative" holds even under concurrent writes - we never
-// read a quantity in JS and then write it back.
 const stockSchema = new mongoose.Schema(
   {
     product: {

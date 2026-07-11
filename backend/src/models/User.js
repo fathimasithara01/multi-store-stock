@@ -19,10 +19,6 @@ const userSchema = new mongoose.Schema(
       enum: ['admin', 'shopper'],
       default: 'shopper',
     },
-    // Bumped on logout (and could be bumped on password change). Every
-    // JWT carries the tokenVersion it was issued with, so incrementing
-    // this invalidates every token issued before the bump - no separate
-    // blocklist table needed.
     tokenVersion: {
       type: Number,
       default: 0,

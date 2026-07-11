@@ -15,7 +15,7 @@ function signToken(user) {
   );
 }
 
-async function register(req, res, next) {
+const register =async (req, res, next) =>{
   try {
     const { email, password, role } = req.body;
     if (!email || !password) {
@@ -46,7 +46,7 @@ async function register(req, res, next) {
   }
 }
 
-async function login(req, res, next) {
+const login =async (req, res, next) =>{
   try {
     const { email, password } = req.body;
     if (!email || !password) {
@@ -67,10 +67,7 @@ async function login(req, res, next) {
   }
 }
 
-// Invalidates every token issued to this user up to now by bumping
-// tokenVersion - requireAuth rejects any token whose embedded version
-// no longer matches what's stored on the user.
-async function logout(req, res, next) {
+const logout =async (req, res, next) =>{
   try {
     await User.findByIdAndUpdate(req.user.id, { $inc: { tokenVersion: 1 } });
     res.json({ message: 'Logged out' });

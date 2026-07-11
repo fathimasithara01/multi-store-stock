@@ -13,9 +13,6 @@ async function requireAuth(req, res, next) {
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET);
 
-    // A token is only valid if its embedded tokenVersion still matches
-    // the user's current one - logging out bumps the stored version,
-    // which immediately invalidates every token issued before that.
     const user = await User.findById(payload.sub).select('tokenVersion role email');
     if (!user || user.tokenVersion !== payload.tokenVersion) {
       return next(new ApiError(401, 'Token has been invalidated, please log in again'));
