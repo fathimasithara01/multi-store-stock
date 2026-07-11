@@ -31,7 +31,7 @@ transfers.
 
 ```bash
 cd backend
-cp .env.example .env   # adjust values if needed
+cp .env.example .env 
 npm install
 npm run dev             # starts on http://localhost:5000
 ```
@@ -45,28 +45,11 @@ Environment variables (`backend/.env.example`):
 | `JWT_SECRET`     | Secret used to sign JWTs                  |
 | `JWT_EXPIRES_IN` | Token lifetime (e.g. `7d`)                |
 
-### Tests
-
-```bash
-cd backend
-npm test
-```
-
-Tests use `mongodb-memory-server` to spin up a temporary single-node
-replica set, so no running MongoDB is required to run them — but the
-package does download a MongoDB binary the first time it runs, so an
-internet connection is needed for that initial run.
-
-Coverage includes: the never-negative guarantee under 10 concurrent
-decrements against 10 units of stock, a correct end-to-end transfer,
-rejection of a transfer exceeding available stock, rejection of a
-same-store transfer, and SKU uniqueness at the data layer.
-
 ## 3. Frontend
 
 ```bash
 cd frontend
-cp .env.example .env   # adjust VITE_API_URL if the backend isn't on :5000
+cp .env.example .env 
 npm install
 npm run dev              # starts on http://localhost:5173
 ```
@@ -90,10 +73,9 @@ backend/
     config/       # Mongo connection
     models/       # Mongoose schemas (User, Store, Product, Stock)
     middleware/    # JWT auth, role guard, error handler
-    controllers/   # Request/response glue
+    controllers/   # Request/response 
     services/      # stockService.js - the atomic adjust/transfer logic
     routes/
-  tests/           # Jest + mongodb-memory-server
   openapi.yaml
 frontend/
   src/
