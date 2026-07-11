@@ -2,16 +2,12 @@
 
 A small full-stack app (MongoDB, Express, React, Node) for tracking product
 stock across multiple stores, with admin-only stock adjustments and
-transfers. See `DESIGN.md` for the data model and how negative stock /
-non-atomic transfers are prevented, and `backend/openapi.yaml` for the
-full API spec.
+transfers. 
 
 ## Prerequisites
 
 - Node.js 18+
-- Docker (for the bundled MongoDB replica set) — or your own MongoDB 6+
-  instance already configured as a replica set (required for the
-  multi-document transactions used by stock transfers)
+- Docker 
 
 ## 1. Start MongoDB
 
@@ -19,21 +15,13 @@ full API spec.
 docker compose up -d
 ```
 
-This starts a single-node MongoDB replica set on `localhost:27017` and
-initializes it automatically (see the healthcheck in `docker-compose.yml`).
-Give it a few seconds on first run before starting the backend.
-
-If you'd rather use your own MongoDB, it must be reachable as a replica
-set — a standalone `mongod` will fail on the transaction used for
-transfers.
-
 ## 2. Backend
 
 ```bash
 cd backend
 cp .env.example .env 
 npm install
-npm run dev             # starts on http://localhost:5000
+npm run dev            
 ```
 
 Environment variables (`backend/.env.example`):
@@ -51,7 +39,7 @@ Environment variables (`backend/.env.example`):
 cd frontend
 cp .env.example .env 
 npm install
-npm run dev              # starts on http://localhost:5173
+npm run dev             
 ```
 
 ## Using the app
@@ -64,38 +52,3 @@ npm run dev              # starts on http://localhost:5173
 3. Use the "Low-stock threshold" field above the stock table to filter
    down to entries at or below a given quantity (calculated server-side
    via `GET /api/stock?threshold=N`).
-
-## Project structure
-
-```
-backend/
-  src/
-    config/       # Mongo connection
-    models/       # Mongoose schemas (User, Store, Product, Stock)
-    middleware/    # JWT auth, role guard, error handler
-    controllers/   # Request/response 
-    services/      # stockService.js - the atomic adjust/transfer logic
-    routes/
-  openapi.yaml
-frontend/
-  src/
-    api/           # fetch wrapper
-    context/       # auth context (JWT in memory + localStorage)
-    pages/         # Login, Register, Dashboard
-docker-compose.yml # single-node Mongo replica set for local dev
-DESIGN.md
-```
-
-## Assumptions / trade-offs
-
-- Stock is stored as one row per `(product, store)` pair rather than
-  derived from a movement ledger, which keeps reads and the low-stock
-  filter simple at the cost of needing atomic/transactional writes
-  (see `DESIGN.md`).
-- The frontend is intentionally minimal — no client-side routing guards
-  beyond a basic protected route, no pagination, no design polish —
-  since the assessment is scoped around backend correctness.
-- `transferStock` returns the destination stock row; the source row can
-  be fetched via `GET /api/stock` if needed.
-- JWTs are stored in `localStorage` on the client for simplicity; a
-  production app would likely use an httpOnly cookie instead.

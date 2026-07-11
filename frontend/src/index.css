@@ -1,6 +1,6 @@
 :root {
   color-scheme: light;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-family:Arial, sans-serif;
 }
 
 * {
@@ -9,8 +9,8 @@
 
 body {
   margin: 0;
-  background: #f5f6f8;
-  color: #1c1f26;
+  background: white;
+  color: black;
 }
 
 input,

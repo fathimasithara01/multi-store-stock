@@ -1,13 +1,17 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
-import { AuthProvider, useAuth } from './context/AuthContext';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import Dashboard from './pages/Dashboard';
-import './App.css';
+import "./App.css";
+import { Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider, useAuth } from "./context/AuthContext";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
 
 function ProtectedRoute({ children }) {
   const { auth } = useAuth();
-  if (!auth) return <Navigate to="/login" replace />;
+
+  if (!auth) {
+    return <Navigate to="/login" />;
+  }
+
   return children;
 }
 
@@ -16,8 +20,16 @@ function AppRoutes() {
 
   return (
     <Routes>
-      <Route path="/login" element={auth ? <Navigate to="/" replace /> : <Login />} />
-      <Route path="/register" element={auth ? <Navigate to="/" replace /> : <Register />} />
+      <Route
+        path="/login"
+        element={auth ? <Navigate to="/" /> : <Login />}
+      />
+
+      <Route
+        path="/register"
+        element={auth ? <Navigate to="/" /> : <Register />}
+      />
+
       <Route
         path="/"
         element={
@@ -30,10 +42,12 @@ function AppRoutes() {
   );
 }
 
-export default function App() {
+function App() {
   return (
     <AuthProvider>
       <AppRoutes />
     </AuthProvider>
   );
 }
+
+export default App;

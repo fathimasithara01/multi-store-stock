@@ -1,7 +1,7 @@
 const Store = require('../models/Store');
 const ApiError = require('../utils/ApiError');
 
-async function createStore(req, res, next) {
+const createStore=async  (req, res, next)=> {
   try {
     const { name, location } = req.body;
     if (!name) {
@@ -14,7 +14,7 @@ async function createStore(req, res, next) {
   }
 }
 
-async function listStores(req, res, next) {
+const listStores= async  (req, res, next) =>{
   try {
     const stores = await Store.find().sort({ name: 1 });
     res.json(stores);

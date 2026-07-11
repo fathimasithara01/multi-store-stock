@@ -1,7 +1,7 @@
 const stockService = require('../services/stockService');
 const ApiError = require('../utils/ApiError');
 
-async function adjust(req, res, next) {
+const adjust = async (req, res, next) => {
   try {
     const { productId, storeId, delta } = req.body;
     if (!productId || !storeId) {
@@ -18,7 +18,7 @@ async function adjust(req, res, next) {
   }
 }
 
-async function transfer(req, res, next) {
+const transfer = async (req, res, next) => {
   try {
     const { productId, fromStoreId, toStoreId, quantity } = req.body;
     if (!productId || !fromStoreId || !toStoreId) {
@@ -36,7 +36,7 @@ async function transfer(req, res, next) {
   }
 }
 
-async function list(req, res, next) {
+const list = async (req, res, next) => {
   try {
     const { threshold, productId, storeId } = req.query;
     const stock = await stockService.listStock({ threshold, productId, storeId });

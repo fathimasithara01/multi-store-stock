@@ -14,6 +14,7 @@ const createProduct = async (req, res, next) => {
 
     const existingProduct = await Product.findOne({
       sku: normalizedSku,
+      
     }).lean();
 
     if (existingProduct) {

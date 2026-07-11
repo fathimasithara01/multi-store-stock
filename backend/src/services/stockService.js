@@ -4,7 +4,7 @@ const Product = require('../models/Product');
 const Store = require('../models/Store');
 const ApiError = require('../utils/ApiError');
 
-async function assertProductAndStoreExist(productId, storeId) {
+const assertProductAndStoreExist = async (productId, storeId) => {
   const [product, store] = await Promise.all([
     Product.findById(productId),
     Store.findById(storeId),
@@ -14,7 +14,7 @@ async function assertProductAndStoreExist(productId, storeId) {
   return { product, store };
 }
 
-async function applyDelta({ productId, storeId, delta, session }) {
+const applyDelta = async ({ productId, storeId, delta, session }) => {
   if (delta >= 0) {
     const updated = await Stock.findOneAndUpdate(
       { product: productId, store: storeId },
@@ -38,7 +38,7 @@ async function applyDelta({ productId, storeId, delta, session }) {
   return updated;
 }
 
-async function adjustStock({ productId, storeId, delta }) {
+const adjustStock= async ({ productId, storeId, delta }) =>{
   if (!Number.isInteger(delta) || delta === 0) {
     throw new ApiError(400, 'delta must be a non-zero integer');
   }
@@ -49,7 +49,7 @@ async function adjustStock({ productId, storeId, delta }) {
   return stock;
 }
 
-async function transferStock({ productId, fromStoreId, toStoreId, quantity }) {
+const transferStock = async  ({ productId, fromStoreId, toStoreId, quantity })=> {
   if (!Number.isInteger(quantity) || quantity <= 0) {
     throw new ApiError(400, 'quantity must be a positive integer');
   }
@@ -90,7 +90,7 @@ async function transferStock({ productId, fromStoreId, toStoreId, quantity }) {
   }
 }
 
-async function listStock({ threshold, productId, storeId }) {
+const listStock = async ({ threshold, productId, storeId }) => {
   const filter = {};
   if (productId) filter.product = productId;
   if (storeId) filter.store = storeId;
