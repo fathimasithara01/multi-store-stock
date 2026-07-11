@@ -41,14 +41,3 @@ cp .env.example .env
 npm install
 npm run dev             
 ```
-
-## Using the app
-
-1. Register a user. Pick `admin` if you want to create products/stores
-   and adjust/transfer stock; pick `shopper` for read-only browsing.
-2. As an admin: create at least one product and one store, then use the
-   "Adjust stock" form to restock it, and "Transfer stock" to move units
-   between stores.
-3. Use the "Low-stock threshold" field above the stock table to filter
-   down to entries at or below a given quantity (calculated server-side
-   via `GET /api/stock?threshold=N`).
